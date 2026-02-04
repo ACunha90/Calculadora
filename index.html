@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Frota Atlântica • Calculadora</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#0a2a3f,#0f4c6b);
+  color:white;
+}
+
+.card{
+  width:350px;
+  background:#0f3f5c;
+  padding:28px;
+  border-radius:20px;
+  box-shadow:0 12px 35px rgba(0,0,0,.45);
+  text-align:center;
+}
+
+.logo{
+  width:150px;
+  margin-bottom:12px;
+}
+
+h1{
+  font-size:20px;
+  margin-bottom:15px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.result{
+  margin:8px 0;
+  font-size:17px;
+  font-weight:bold;
+}
+
+.sem{ color:#1fa2ff; }
+.par{ color:#28c76f; }
+
+button{
+  margin-top:10px;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  background:#ff4d4d;
+  color:white;
+}
+
+footer{
+  font-size:12px;
+  margin-top:15px;
+  opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img src="logo.png" class="logo">
+
+<h1>Calculadora de Vendas</h1>
+
+<input type="number" id="qtd" placeholder="Quantidade" oninput="calcular()">
+
+<div class="result sem" id="sem">Sem Parceria: € 0</div>
+<div class="result par" id="par">Parceria: € 0</div>
+
+<button onclick="limpar()">Limpar</button>
+
+<footer>Frota Atlântica • Sistema Offline</footer>
+
+</div>
+
+<script>
+function calcular(){
+  let q = parseInt(document.getElementById('qtd').value) || 0;
+  document.getElementById('sem').innerText = "Sem Parceria: € " + (q*36);
+  document.getElementById('par').innerText = "Parceria: € " + (q*38);
+}
+
+function limpar(){
+  document.getElementById('qtd').value = "";
+  calcular();
+}
+</script>
+
+</body>
+</html>
